@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARMY STAGE LIVE — Interactive BTS Concert Experience</title>
+  <meta name="description" content="Pro interactive BTS concert motion & vocal rhythm experience powered by webcam motion tracking, vocal detection, and official YouTube concert stages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Langsung ke konten utama</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== MOBILE LANDSCAPE ORIENTATION PROMPT ===================== -->
+  <div id="mobile-rotate-overlay" class="rotate-overlay" role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+    <div class="rotate-card">
+      <div class="rotate-phone-anim" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+          <rect x="19" y="8" width="26" height="48" rx="5" stroke="#2CE8FF" stroke-width="3" fill="rgba(44,232,255,0.08)"/>
+          <line x1="28" y1="49" x2="36" y2="49" stroke="#FF2D8B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52 24 C56 28, 56 36, 52 40" stroke="#FFB800" stroke-width="2.6" stroke-linecap="round"/>
+          <polyline points="49,37 52,41 56,38" stroke="#FFB800" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="rotate-kicker mono-num">ARMY STAGE LIVE · MOBILE MODE</p>
+      <h2 id="rotate-title" class="rotate-title">PUTAR HP KE LANDSCAPE</h2>
+      <p class="rotate-desc">Putar layar ke posisi miring agar stage, kamera, dan Watch Party tampil penuh pas layar tanpa scroll.</p>
+      <button type="button" id="lock-landscape-btn" class="btn-pro btn-pro-start btn-full">
+        <span class="start-btn-inner">BUKA LANDSCAPE SEKARANG</span>
+      </button>
+      <p id="rotate-status-hint" class="rotate-hint" hidden></p>
+      <button type="button" id="continue-portrait-btn" class="btn-pro btn-pro-ghost btn-xs">
+        LANJUT MODE PORTRAIT
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== FESTIVE ULTRA-LIGHTWEIGHT CONCERT STOP-MOTION INTRO (PURE SVG · 0 LAG) ===================== -->
+  <div id="intro-stopmotion" class="stopmotion-overlay" data-frame="1" role="dialog" aria-label="Intro stop-motion konser" aria-modal="true">
+    <div id="sm-fx-layer" class="sm-fx-layer" aria-hidden="true"></div>
+    <div class="sm-sprocket sm-sprocket-top" aria-hidden="true"></div>
+
+    <div class="sm-hud-bar">
+      <span class="sm-rec-pill mono-num"><span class="sm-rec-dot" aria-hidden="true"></span>STOP-MOTION · 08 FPS</span>
+      <span id="sm-frame-code" class="sm-frame-code mono-num">FRM 01 / 08</span>
+      <button type="button" id="intro-skip-btn" class="btn-hud">SKIP INTRO >></button>
+    </div>
+
+    <div class="sm-stage">
+      <!-- Pure Vector Festive Stadium Stop-Motion Cutout Scene (Zero images, < 6KB) -->
+      <svg class="sm-svg" viewBox="0 0 800 400" aria-hidden="true">
+        <defs>
+          <radialGradient id="smGlow" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.65"/>
+            <stop offset="52%" stop-color="#FF2D8B" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#070A17" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient Stadium Wash -->
+        <rect class="sm-wash" x="0" y="0" width="800" height="400" fill="url(#smGlow)"/>
+
+        <!-- Background Purple Ocean Stadium Lightstick Dots (Twinkling in 2 alternating stop-motion groups!) -->
+        <g class="sm-ocean sm-ocean-a">
+          <circle cx="64" cy="112" r="4" fill="#C084FC"/>
+          <circle cx="142" cy="84" r="3.5" fill="#2CE8FF"/>
+          <circle cx="220" cy="128" r="4" fill="#FF2D8B"/>
+          <circle cx="584" cy="126" r="4" fill="#C084FC"/>
+          <circle cx="662" cy="86" r="3.5" fill="#FFB800"/>
+          <circle cx="736" cy="116" r="4" fill="#2CE8FF"/>
+          <circle cx="96" cy="204" r="3.5" fill="#FFB800"/>
+          <circle cx="708" cy="204" r="3.5" fill="#FF2D8B"/>
+        </g>
+        <g class="sm-ocean sm-ocean-b">
+          <circle cx="102" cy="148" r="4" fill="#2CE8FF"/>
+          <circle cx="184" cy="96" r="3.5" fill="#FFB800"/>
+          <circle cx="256" cy="78" r="3.5" fill="#C084FC"/>
+          <circle cx="546" cy="78" r="3.5" fill="#FF2D8B"/>
+          <circle cx="618" cy="98" r="4" fill="#2CE8FF"/>
+          <circle cx="696" cy="146" r="3.5" fill="#C084FC"/>
+          <circle cx="134" cy="236" r="3" fill="#4CFF72"/>
+          <circle cx="668" cy="236" r="3" fill="#4CFF72"/>
+        </g>
+
+        <!-- 5 Sweeping Stadium Laser Spotlight Beams -->
+        <g class="sm-beams">
+          <polygon class="sm-beam sm-beam-1" points="48,0 112,0 356,400 206,400" fill="#2CE8FF" opacity="0.24"/>
+          <polygon class="sm-beam sm-beam-2" points="196,0 264,0 440,400 296,400" fill="#A855F7" opacity="0.26"/>
+          <polygon class="sm-beam sm-beam-3" points="362,0 438,0 538,400 262,400" fill="#FFB800" opacity="0.2"/>
+          <polygon class="sm-beam sm-beam-4" points="536,0 604,0 504,400 360,400" fill="#FF2D8B" opacity="0.26"/>
+          <polygon class="sm-beam sm-beam-5" points="688,0 752,0 594,400 444,400" fill="#2CE8FF" opacity="0.24"/>
+        </g>
+
+        <!-- Left & Right Pulsing Stop-Motion Equalizer Towers -->
+        <g class="sm-eq sm-eq-l">
+          <rect x="42" y="218" width="12" height="58" rx="3" fill="#2CE8FF"/>
+          <rect x="60" y="192" width="12" height="84" rx="3" fill="#A855F7"/>
+          <rect x="78" y="206" width="12" height="70" rx="3" fill="#FF2D8B"/>
+        </g>
+        <g class="sm-eq sm-eq-r">
+          <rect x="710" y="206" width="12" height="70" rx="3" fill="#FF2D8B"/>
+          <rect x="728" y="192" width="12" height="84" rx="3" fill="#A855F7"/>
+          <rect x="746" y="218" width="12" height="58" rx="3" fill="#2CE8FF"/>
+        </g>
+
+        <!-- Bold Comic Radial Burst Lines + Expanding Shock Rings -->
+        <g class="sm-burst-lines" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round">
+          <line x1="400" y1="22" x2="400" y2="66"/>
+          <line x1="274" y1="54" x2="304" y2="88"/>
+          <line x1="526" y1="54" x2="496" y2="88"/>
+          <line x1="204" y1="142" x2="250" y2="152"/>
+          <line x1="596" y1="142" x2="550" y2="152"/>
+          <line x1="226" y1="240" x2="266" y2="218"/>
+          <line x1="574" y1="240" x2="534" y2="218"/>
+          <line x1="312" y1="272" x2="332" y2="242"/>
+          <line x1="488" y1="272" x2="468" y2="242"/>
+        </g>
+
+        <!-- Cutout Stars, Confetti Diamonds & Music Accents -->
+        <g class="sm-stars">
+          <polygon fill="#2CE8FF" points="164,84 172,102 190,110 172,118 164,136 156,118 138,110 156,102"/>
+          <polygon fill="#FFB800" points="636,80 644,98 662,106 644,114 636,132 628,114 610,106 628,98"/>
+          <polygon fill="#FF2D8B" points="214,226 220,240 234,246 220,252 214,266 208,252 194,246 208,240"/>
+          <polygon fill="#4CFF72" points="586,222 592,236 606,242 592,248 586,262 580,248 566,242 580,236"/>
+          <rect x="268" y="106" width="14" height="8" rx="2" fill="#FF2D8B" transform="rotate(-24 268 106)"/>
+          <rect x="524" y="108" width="14" height="8" rx="2" fill="#2CE8FF" transform="rotate(28 524 108)"/>
+          <rect x="144" y="176" width="14" height="8" rx="2" fill="#FFB800" transform="rotate(18 144 176)"/>
+          <rect x="646" y="178" width="14" height="8" rx="2" fill="#A855F7" transform="rotate(-22 646 178)"/>
+        </g>
+
+        <!-- Hero Stop-Motion Concert Lightstick Cutout -->
+        <g class="sm-lightstick">
+          <circle class="sm-orb-ring" cx="400" cy="156" r="78" fill="none" stroke="#2CE8FF" stroke-width="3" stroke-dasharray="10 8"/>
+          <circle class="sm-orb-halo" cx="400" cy="156" r="64" fill="#A855F7" opacity="0.32"/>
+          <circle class="sm-orb-core" cx="400" cy="156" r="42" fill="#1C244A" stroke="#FFFFFF" stroke-width="5.5"/>
+          <circle cx="386" cy="142" r="11" fill="#FFFFFF" opacity="0.52"/>
+          <rect x="385" y="198" width="30" height="13" rx="4" fill="#2CE8FF" stroke="#FFFFFF" stroke-width="3.5"/>
+          <path d="M390 211 L410 211 L406 298 L394 298 Z" fill="#0B1029" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- 7 Expressive OT7 Crowd Fan Silhouettes (Alternating Odd/Even Stadium Wave Jump!) -->
+        <g class="sm-crowd sm-crowd-odd" fill="#0E1535" stroke="#2CE8FF" stroke-width="2.5">
+          <circle cx="88" cy="336" r="16"/><path d="M60 398 C60 364, 116 364, 116 398 Z"/>
+          <line x1="66" y1="366" x2="44" y2="310" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="44" cy="304" r="7" fill="#FF2D8B" stroke="#FFFFFF" stroke-width="2"/>
+
+          <circle cx="290" cy="342" r="15"/><path d="M264 398 C264 368, 316 368, 316 398 Z"/>
+          <line x1="272" y1="370" x2="256" y2="314" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="256" cy="308" r="7" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/>
+
+          <circle cx="510" cy="342" r="15"/><path d="M484 398 C484 368, 536 368, 536 398 Z"/>
+          <line x1="528" y1="370" x2="544" y2="314" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="544" cy="308" r="7" fill="#FFB800" stroke="#FFFFFF" stroke-width="2"/>
+
+          <circle cx="712" cy="336" r="16"/><path d="M684 398 C684 364, 740 364, 740 398 Z"/>
+          <line x1="734" y1="366" x2="756" y2="310" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="756" cy="304" r="7" fill="#2CE8FF" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+
+        <g class="sm-crowd sm-crowd-even" fill="#12183E" stroke="#FF2D8B" stroke-width="2.5">
+          <circle cx="188" cy="338" r="16"/><path d="M160 398 C160 366, 216 366, 216 398 Z"/>
+          <line x1="208" y1="368" x2="228" y2="312" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="228" cy="306" r="7" fill="#2CE8FF" stroke="#FFFFFF" stroke-width="2"/>
+
+          <circle cx="400" cy="346" r="16"/><path d="M372 398 C372 372, 428 372, 428 398 Z"/>
+          <line x1="376" y1="372" x2="358" y2="320" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="424" y1="372" x2="442" y2="320" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="358" cy="314" r="6.5" fill="#4CFF72" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="442" cy="314" r="6.5" fill="#FF2D8B" stroke="#FFFFFF" stroke-width="2"/>
+
+          <circle cx="612" cy="338" r="16"/><path d="M584 398 C584 366, 640 366, 640 398 Z"/>
+          <line x1="592" y1="368" x2="572" y2="312" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="572" cy="306" r="7" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <!-- Kinetic Stop-Motion Caption & Countdown -->
+      <div class="sm-caption-box">
+        <span id="sm-kicker" class="sm-kicker mono-num">LIGHTS OUT · STADIUM READY</span>
+        <strong id="sm-headline" class="sm-headline">03</strong>
+      </div>
+    </div>
+
+    <div class="sm-sprocket sm-sprocket-bot" aria-hidden="true"></div>
+  </div>
+
+  <!-- ===================== VIEW 1: PRO 2-STEP LOBBY (STEP 1: STAGE SELECT -> STEP 2: CAMERA & STAGE PREP) ===================== -->
+  <div id="lobby-view" class="lobby-shell">
+    <header class="site-header">
+      <div class="brand-lockup">
+        <span class="brand-slash" aria-hidden="true"></span>
+        <div>
+          <p class="brand-kicker">BTS FAN CONCERT SIMULATOR · OT7</p>
+          <h1 class="brand-title">ARMY STAGE <span>LIVE</span></h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="player-id-strip">
+          <label for="player-name" class="visually-hidden">Nama Pemain</label>
+          <span class="id-label">PLAYER</span>
+          <input
+            id="player-name"
+            type="text"
+            class="id-input"
+            maxlength="20"
+            value="ARMY +62"
+            autocomplete="nickname"
+            placeholder="NAMA KAMU"
+          >
+        </div>
+        <button type="button" id="open-room-btn" class="btn-pro btn-pro-room">
+          <span class="room-btn-dot" aria-hidden="true"></span>
+          <span id="open-room-label">WATCH PARTY</span>
+        </button>
+        <button type="button" id="replay-intro-btn" class="btn-pro btn-pro-ghost">INTRO</button>
+        <button type="button" id="open-guide-btn" class="btn-pro btn-pro-ghost">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="lobby-main lobby-console">
+      <!-- LEFT COLUMN: HUGE STAGE PREVIEW (TOP) + STAGE SLIDER DOCK (BOTTOM) -->
+      <div class="lobby-left-col">
+        <section class="prep-stage-card" aria-labelledby="selected-song-title">
+          <div id="hero-stage-frame" class="deck-hero deck-hero-lg">
+            <img id="deck-thumb" src="https://i.ytimg.com/vi/Cb70gcTVvYI/hqdefault.jpg" alt="" class="deck-thumb">
+            <div class="deck-hero-scrim"></div>
+            <div class="deck-hero-info">
+              <div class="deck-tags">
+                <span id="deck-diff-tag" class="diff-pill">EXTREME</span>
+                <span id="deck-bpm-tag" class="bpm-pill mono-num">150 BPM</span>
+                <span id="selected-bias-pill" class="bias-active-pill">OT7</span>
+              </div>
+              <h2 id="selected-song-title" class="deck-song-title">RUN BTS</h2>
+              <p id="selected-song-stage" class="deck-song-stage">Yet To Come in BUSAN · BANGTANTV</p>
+            </div>
+          </div>
+
+          <div class="prep-meta-bar">
+            <div class="prep-briefing">
+              <p class="section-eyebrow">STAGE MISSION PREVIEW</p>
+              <div class="prep-cue-pills">
+                <span class="prep-cue-tag">FANCHANT OT7</span>
+                <span class="prep-cue-tag">LIGHTSTICK WAVE</span>
+                <span class="prep-cue-tag">BEAT DROP JUMP</span>
+                <span class="prep-cue-tag">SING ALONG</span>
+                <span class="prep-cue-tag">JUMBOTRON CAM</span>
+              </div>
+            </div>
+
+            <div class="bias-rail" role="radiogroup" aria-label="Pilih Member Favorit (Bias)">
+              <span class="bias-rail-label">BIAS</span>
+              <div id="bias-picker" class="bias-picker">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOTTOM STAGE SLIDER DOCK: GANTI STAGE + CUSTOM STAGE (SIDE BY SIDE) + HORIZONTAL CAROUSEL -->
+        <section class="stage-slider-dock" aria-labelledby="catalog-heading">
+          <div class="stage-dock-head">
+            <div class="stage-dock-tabs">
+              <button type="button" id="stage-tab-preset" class="dock-tab-btn is-active" aria-pressed="true">
+                <span id="catalog-heading">GANTI STAGE</span>
+                <span class="dock-tab-count mono-num">08</span>
+              </button>
+
+              <button type="button" id="stage-tab-custom" class="dock-tab-btn dock-tab-custom" aria-expanded="false" aria-controls="custom-stage-panel">
+                <svg class="custom-yt-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <rect x="2" y="4.5" width="20" height="15" rx="4" fill="#FF2D8B"/>
+                  <polygon points="10,8.5 16.5,12 10,15.5" fill="#FFFFFF"/>
+                </svg>
+                <span>CUSTOM STAGE</span>
+                <span class="custom-tab-hint">YOUTUBE LINK</span>
+              </button>
+            </div>
+
+            <div class="stage-slider-nav" aria-label="Navigasi geser daftar stage">
+              <span class="slider-hint-text">GESER STAGE</span>
+              <button type="button" id="stage-slide-prev" class="slider-arrow-btn" aria-label="Geser ke kiri">‹</button>
+              <button type="button" id="stage-slide-next" class="slider-arrow-btn" aria-label="Geser ke kanan">›</button>
+            </div>
+          </div>
+
+          <!-- Collapsible High-Visibility Custom YouTube Stage Input (Opens right below CUSTOM STAGE button) -->
+          <div id="custom-stage-panel" class="custom-stage-spotlight" hidden>
+            <div class="custom-stage-bar">
+              <label for="custom-yt-url" class="custom-bar-badge">
+                <svg class="custom-yt-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <rect x="2" y="4.5" width="20" height="15" rx="4" fill="#FF2D8B"/>
+                  <polygon points="10,8.5 16.5,12 10,15.5" fill="#FFFFFF"/>
+                </svg>
+                <span>CUSTOM YOUTUBE</span>
+              </label>
+              <input
+                id="custom-yt-url"
+                type="url"
+                class="custom-url-input"
+                placeholder="Tempel link YouTube konser BTS apa saja (youtube.com/watch?v=... atau youtu.be/...)"
+              >
+              <button type="button" id="apply-custom-url-btn" class="btn-pro btn-pro-cyan">LOAD STAGE ›</button>
+            </div>
+            <p id="custom-url-feedback" class="feedback-line" aria-live="polite"></p>
+          </div>
+
+          <!-- Horizontal Sliding 16:9 Stage Cards -->
+          <div id="stage-slider-viewport" class="stage-slider-viewport">
+            <div id="song-list" class="stage-slider-track" role="radiogroup" aria-label="Pilih konser BTS">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- FULL-HEIGHT RIGHT PANEL: CAMERA & MIC SETUP + MULTIPLAYER WATCH PARTY + START CONCERT -->
+      <aside class="soundcheck-deck" aria-labelledby="deck-heading">
+        <div class="deck-sensor-block">
+          <div class="deck-sensor-head">
+            <h3 id="deck-heading" class="deck-subhead">CAMERA &amp; MIC SETUP</h3>
+            <span id="sensor-status-tag" class="sensor-pill is-idle">STANDBY</span>
+          </div>
+
+          <!-- Dance Central-style Angled Preview Frame -->
+          <div class="sensor-monitor-frame">
+            <video id="lobby-video" class="preview-video" autoplay playsinline muted></video>
+            <canvas id="lobby-overlay" class="preview-overlay" width="320" height="240" aria-hidden="true"></canvas>
+            <div id="preview-placeholder" class="preview-placeholder">
+              <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-6 10c1.5-1.5 3.5-2 6-2s4.5.5 6 2l2-3M6 12l-2-3m4 3v9m8-9v9"/>
+              </svg>
+              <p>Aktifkan kamera &amp; mic untuk mode hands-free penuh — atau langsung masuk dengan Mode Simulasi.</p>
+            </div>
+          </div>
+
+          <div class="telemetry-row">
+            <div class="tel-item">
+              <div class="tel-head">
+                <span>MOTION</span>
+                <span id="lobby-motion-val" class="mono-num">0%</span>
+              </div>
+              <div class="tel-track" role="progressbar" aria-label="Level gerakan kamera" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lobby-motion-bar-wrap">
+                <div id="lobby-motion-bar" class="tel-fill tel-cyan"></div>
+              </div>
+            </div>
+            <div class="tel-item">
+              <div class="tel-head">
+                <span>VOCAL</span>
+                <span id="lobby-audio-val" class="mono-num">0%</span>
+              </div>
+              <div class="tel-track" role="progressbar" aria-label="Level suara mikrofon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lobby-audio-bar-wrap">
+                <div id="lobby-audio-bar" class="tel-fill tel-magenta"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sensor-btn-stack">
+            <button type="button" id="enable-sensors-btn" class="btn-pro btn-pro-outline btn-full">
+              ENABLE CAMERA &amp; MIC
+            </button>
+            <div class="sensor-sub-controls">
+              <button type="button" id="calibrate-noise-btn" class="btn-pro btn-pro-ghost btn-xs" disabled>
+                CALIBRATE ROOM (3S)
+              </button>
+              <label class="toggle-inline" for="privacy-mode-toggle">
+                <input type="checkbox" id="privacy-mode-toggle">
+                <span>SILHOUETTE MODE</span>
+              </label>
+            </div>
+            <p id="sensor-tip" class="sensor-tip">Disarankan memakai earphone agar deteksi vokal &amp; fanchant paling presisi.</p>
+          </div>
+        </div>
+
+        <!-- INLINE MULTIPLAYER / WATCH PARTY BLOCK -->
+        <div class="deck-multiplayer-block" aria-labelledby="side-mp-heading">
+          <div class="deck-mp-head">
+            <h3 id="side-mp-heading" class="deck-subhead">MULTIPLAYER · WATCH PARTY</h3>
+            <span id="side-room-status-pill" class="sensor-pill is-idle">SOLO</span>
+          </div>
+
+          <div id="side-room-idle" class="side-room-idle">
+            <p class="side-mp-desc">Nobar bareng teman (maks 8 layar) dalam 1 room sinkron.</p>
+            <div class="side-mp-actions">
+              <button type="button" id="side-create-room-btn" class="btn-pro btn-pro-room btn-xs">
+                BUAT ROOM
+              </button>
+              <div class="side-join-group">
+                <label for="side-room-code-input" class="visually-hidden">Kode Room</label>
+                <input
+                  id="side-room-code-input"
+                  type="text"
+                  class="side-code-input mono-num"
+                  maxlength="4"
+                  placeholder="KODE"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button type="button" id="side-join-room-btn" class="btn-pro btn-pro-cyan btn-xs">
+                  GABUNG
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="side-room-active" class="side-room-active" hidden>
+            <div class="side-room-live-row">
+              <div class="side-room-code-chip">
+                <span class="side-room-code-lbl">ROOM</span>
+                <strong id="side-room-code-val" class="mono-num">----</strong>
+              </div>
+              <span id="side-room-member-pill" class="side-room-member-pill mono-num">1 / 8 ARMY</span>
+            </div>
+            <div class="side-room-live-actions">
+              <button type="button" id="side-copy-room-link-btn" class="btn-pro btn-pro-cyan btn-xs">SALIN LINK</button>
+              <button type="button" id="side-manage-room-btn" class="btn-pro btn-pro-ghost btn-xs">ROSTER / KELUAR</button>
+            </div>
+          </div>
+
+          <p id="side-room-note" class="side-room-note" aria-live="polite" hidden></p>
+        </div>
+
+        <label class="launch-option-toggle" for="fullscreen-on-start-toggle">
+          <input type="checkbox" id="fullscreen-on-start-toggle">
+          <span class="launch-opt-box" aria-hidden="true"></span>
+          <span class="launch-opt-copy">
+            <strong>FULLSCREEN STAGE</strong>
+            <small>Layar penuh otomatis saat mulai konser</small>
+          </span>
+        </label>
+
+        <button type="button" id="enter-concert-btn" class="btn-pro btn-pro-start btn-full">
+          <span class="start-btn-inner">START CONCERT</span>
+        </button>
+        <p id="demo-mode-note" class="demo-note">Tanpa sensor? Mode Simulasi Keyboard aktif otomatis.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>UNOFFICIAL FAN-MADE INTERACTIVE EXPERIENCE · NON-COMMERCIAL · NOT AFFILIATED WITH BTS, BIGHIT MUSIC, OR HYBE · OFFICIAL YOUTUBE IFRAME EMBED</p>
+    </footer>
+  </div>
+
+  <!-- ===================== VIEW 2: PRO FULL-SCREEN CONCERT HUD (ZERO BOXES) ===================== -->
+  <div id="concert-view" class="concert-shell" hidden>
+    <main class="arena-stage-wrap">
+      <div id="stage-frame" class="stage-video-container">
+        <div id="yt-player-mount" class="yt-mount"></div>
+
+        <!-- Subtle neon edge pulse during Fever/Hype (pure opacity, 0 lag) -->
+        <div id="stage-ambient" class="stage-ambient" aria-hidden="true"></div>
+        <!-- Concert Stadium Crowd Light Aura (sweeps & pulses on crowd roars) -->
+        <div id="concert-aura-beams" class="concert-aura-beams" aria-hidden="true"></div>
+
+        <!-- 100% TRANSPARENT FLOATING TOP HUD (RHYTHM HIVE × JUST DANCE) -->
+        <header class="arena-hud-overlay">
+          <div class="pro-rank-hud">
+            <!-- Slanted Rank Emblem (C / B / A / S / SS / EX) -->
+            <div id="hud-rank-badge" class="hud-rank-badge" data-grade="C">
+              <span id="hud-rank-letter" class="rank-letter">C</span>
+            </div>
+
+            <div class="hud-gauge-col">
+              <!-- Slim Slanted Transparent Score/Rank Bar -->
+              <div class="pro-bar-track" role="progressbar" aria-label="Skor ARMY saat ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="arena-score-bar-wrap">
+                <div id="arena-score-bar" class="pro-bar-fill"></div>
+                <div class="pro-rank-nodes" aria-hidden="true">
+                  <span class="rank-node" data-at="25" style="inset-inline-start: 25%;">B</span>
+                  <span class="rank-node" data-at="55" style="inset-inline-start: 55%;">A</span>
+                  <span class="rank-node" data-at="74" style="inset-inline-start: 74%;">S</span>
+                  <span class="rank-node" data-at="86" style="inset-inline-start: 86%;">SS</span>
+                  <span class="rank-node" data-at="95" style="inset-inline-start: 95%;">EX</span>
+                </div>
+              </div>
+
+              <!-- Boxless Floating Score & Star Row -->
+              <div class="pro-score-meta">
+                <strong id="arena-points-live" class="pro-points mono-num">000,000</strong>
+                <span id="arena-score-live" class="pro-percent mono-num">0%</span>
+                <span id="hud-stars-row" class="pro-stars" aria-hidden="true">
+                  <svg class="hud-star" data-at="25" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="hud-star" data-at="55" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="hud-star" data-at="74" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="hud-star" data-at="86" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="hud-star" data-at="95" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </span>
+                <span id="hype-tier-label" class="pro-fever-chip" hidden>FEVER OVERDRIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arena-right">
+            <span id="arena-time-display" class="hud-time mono-num">00:00 / 00:00</span>
+            <button type="button" id="toggle-crowd-aura-btn" class="btn-hud is-active" aria-pressed="true" title="Suara sorakan & aura penonton stadion">
+              CROWD: ON
+            </button>
+            <button type="button" id="toggle-fullscreen-arena-btn" class="btn-hud" aria-pressed="false">
+              FULLSCREEN
+            </button>
+            <button type="button" id="toggle-silhouette-arena-btn" class="btn-hud" aria-pressed="false">
+              SILHOUETTE
+            </button>
+            <button type="button" id="finish-concert-btn" class="btn-hud btn-hud-end">
+              FINISH
+            </button>
+          </div>
+        </header>
+
+        <!-- Minimal Vector Kinetic Spark Layer (Pure geometric SVG bursts, 0 lag) -->
+        <div id="spark-layer" class="spark-layer" aria-hidden="true"></div>
+
+        <!-- BOXLESS FLOATING JUDGMENT & COMBO CALLOUT (JUST DANCE × RHYTHM HIVE STYLE) -->
+        <div id="combo-stage-hud" class="combo-stage-hud" data-tier="idle" aria-live="off">
+          <span id="judgment-word" class="judgment-word" data-judge="excellent">EXCELLENT!</span>
+          <div class="combo-num-wrap">
+            <strong id="arena-combo" class="combo-huge-num mono-num">0</strong>
+            <span class="combo-sub-label">COMBO</span>
+          </div>
+          <span id="combo-hype-tag" class="combo-tier-line">1.0x STREAK</span>
+          <span id="combo-bonus-tag" class="combo-bonus-tag" hidden>MISSION + MOVE + VOCAL</span>
+          <div class="combo-grace-track" aria-hidden="true">
+            <div id="combo-grace-fill" class="combo-grace-fill"></div>
+          </div>
+        </div>
+
+        <!-- Slanted Milestone Surge Ribbon -->
+        <div id="combo-milestone-toast" class="milestone-ribbon" hidden aria-hidden="true">
+          <span id="combo-milestone-text">10x COMBO · JOSJIS!</span>
+        </div>
+
+        <!-- LIVE WATCH PARTY SQUAD HUD (Transparent top-right rail, only visible in Room mode) -->
+        <aside id="squad-hud" class="squad-hud" hidden aria-label="Papan skor room bareng teman">
+          <div class="squad-hud-head">
+            <span class="squad-live-pill mono-num"><span class="squad-live-dot" aria-hidden="true"></span>ROOM <strong id="squad-hud-code">----</strong></span>
+            <span id="squad-hud-count" class="squad-count mono-num">1 ARMY</span>
+          </div>
+          <ol id="squad-leaderboard" class="squad-leaderboard"></ol>
+          <div class="squad-cheer-row" aria-label="Kirim sorakan ke semua teman">
+            <button type="button" class="cheer-chip" data-cheer="BORAHAE!">BORAHAE!</button>
+            <button type="button" class="cheer-chip" data-cheer="BTS!!">BTS!!</button>
+            <button type="button" class="cheer-chip" data-cheer="FIRE!!">FIRE!!</button>
+            <button type="button" class="cheer-chip" data-cheer="OT7!">OT7!</button>
+          </div>
+        </aside>
+
+        <!-- Floating Watch Party Cheer Toast -->
+        <div id="room-cheer-toast" class="room-cheer-toast" hidden aria-live="polite">
+          <span id="room-cheer-sender" class="room-cheer-sender">ARMY +62</span>
+          <strong id="room-cheer-text" class="room-cheer-text">BORAHAE!</strong>
+        </div>
+
+        <!-- Jumbotron Flash Overlay -->
+        <div id="jumbotron-flash" class="jumbotron-flash" aria-hidden="true"></div>
+
+        <!-- Playback start / fallback overlay -->
+        <div id="stage-status-overlay" class="stage-status-overlay" hidden>
+          <div class="stage-status-card">
+            <p class="status-eyebrow">STAGE STANDBY</p>
+            <p id="stage-status-text" class="stage-status-text">Menyiapkan panggung konser YouTube...</p>
+            <div class="stage-status-actions">
+              <button type="button" id="manual-play-btn" class="btn-pro btn-pro-start" hidden>PLAY CONCERT</button>
+              <button type="button" id="fallback-clock-btn" class="btn-pro btn-pro-cyan" hidden>START STAGE TIMER</button>
+              <button type="button" id="back-to-lobby-error-btn" class="btn-pro btn-pro-ghost">CHANGE STAGE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- JUST DANCE-STYLE BOXLESS VECTOR PICTOGRAM & TIMING LINE (BOTTOM-LEFT) -->
+        <section id="cue-banner" class="cue-hud-boxless" data-type="free" aria-label="Misi interaksi konser">
+          <div id="cue-pictogram" class="cue-pictogram" aria-hidden="true">
+            <!-- Crisp white-stroked SVG silhouette injected by JS per cue type -->
+          </div>
+          <div class="cue-text-track">
+            <div class="cue-meta-line">
+              <span id="cue-badge" class="cue-tag" data-type="free">FREE VIBE</span>
+              <span id="cue-feedback-chip" class="cue-judge-flash" hidden>PERFECT!</span>
+            </div>
+            <p id="cue-headline" class="cue-headline">IKUTI IRAMA PANGGUNG</p>
+            <p id="cue-subtext" class="cue-subtext">Gerakkan tubuh &amp; keluarkan vokal untuk mengisi Rank Gauge.</p>
+            <!-- Razor-thin Just Dance timing line -->
+            <div class="cue-beat-line" aria-hidden="true">
+              <div id="cue-progress-fill" class="cue-beat-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DANCE CENTRAL 3-STYLE ANGLED NEON SILHOUETTE CAMERA MONITOR (BOTTOM-RIGHT) -->
+        <aside id="fancam-pip" class="dc-monitor" aria-label="Monitor gerakan pemain">
+          <div class="dc-monitor-top">
+            <span class="dc-tag"><span class="dc-rec-dot" aria-hidden="true"></span>TRACKER · <span id="pip-bias-label">OT7</span></span>
+            <span id="pip-sensor-mode" class="dc-mode">LIVE</span>
+          </div>
+
+          <div class="dc-monitor-body">
+            <!-- Left Vertical Motion Gauge Rail -->
+            <div class="dc-side-rail" title="Motion Energy">
+              <div id="pip-motion-bar" class="dc-rail-fill dc-rail-cyan"></div>
+            </div>
+
+            <div class="dc-canvas-frame">
+              <canvas id="fancam-canvas" class="fancam-canvas" width="220" height="165"></canvas>
+              <div id="pip-jumbotron-badge" class="pip-jumbotron-badge" hidden>
+                <span>POSE</span>
+                <strong id="pip-countdown" class="mono-num">3</strong>
+              </div>
+            </div>
+
+            <!-- Right Vertical Vocal Gauge Rail -->
+            <div class="dc-side-rail" title="Vocal Energy">
+              <div id="pip-vocal-bar" class="dc-rail-fill dc-rail-magenta"></div>
+            </div>
+          </div>
+
+          <div class="dc-monitor-foot">
+            <span>MOT</span>
+            <span class="dc-slot-note">VROID SLOT READY</span>
+            <span>VOC</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Optional Fallback Controls Bar (Only shown in Demo / No-Sensor mode) -->
+      <div id="demo-controls-bar" class="demo-controls-bar" hidden>
+        <span class="demo-bar-label">SIMULATION INPUT</span>
+        <div class="demo-btn-group">
+          <button type="button" class="btn-hud" data-sim="dance">DANCE <kbd>D</kbd></button>
+          <button type="button" class="btn-hud" data-sim="wave">WAVE <kbd>W</kbd></button>
+          <button type="button" class="btn-hud" data-sim="jump">JUMP <kbd>J</kbd></button>
+          <button type="button" class="btn-hud" data-sim="sing">SING / CHANT <kbd>SPACE</kbd></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== DIALOG 1: HOW TO PLAY ===================== -->
+  <dialog id="guide-dialog" class="pro-dialog" closedby="any" aria-labelledby="guide-dialog-title">
+    <div class="pro-dialog-head">
+      <div>
+        <p class="section-eyebrow">STAGE BRIEFING · ARMY GLOSSARY</p>
+        <h1 id="guide-dialog-title" class="pro-dialog-title">HOW TO PLAY</h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="icon-close-btn" aria-label="Tutup panduan">✕</button>
+      </form>
+    </div>
+    <div class="pro-dialog-body">
+      <div class="glossary-grid">
+        <div class="glossary-card"><strong>BORAHAE</strong><span>I Purple You — simbol cinta &amp; percaya BTS dan ARMY</span></div>
+        <div class="glossary-card"><strong>ARMY BOMB</strong><span>Lightstick konser resmi — ayunkan kiri &amp; kanan saat Wave</span></div>
+        <div class="glossary-card"><strong>OT7 / APOBANGPO</strong><span>ARMY Forever, Bangtan Forever — 7 member utuh</span></div>
+        <div class="glossary-card"><strong>JOSJIS &amp; GACOR</strong><span>Sapaan viral konser BTS ke Warga +62 di Jakarta</span></div>
+      </div>
+
+      <ol class="guide-steps">
+        <li><strong>Pilih Panggung &amp; Bias:</strong> Pilih salah satu konser resmi BTS atau tempel tautan YouTube konser lain.</li>
+        <li><strong>Aktifkan Sensor:</strong> Nyalakan kamera &amp; mikrofon lalu mundur sedikit agar bahu dan tangan terlihat. Gunakan earphone agar deteksi vokal optimal.</li>
+        <li><strong>Main Hands-Free:</strong> Ikuti siluet aksi di kiri bawah — ayunkan tangan (Wave), angkat tangan/lompat (Beat Drop), ikut bernyanyi/teriak (Fanchant), dan tahan pose saat Jumbotron!</li>
+        <li><strong>Kejar Rank EX &amp; Megastar:</strong> Jaga combo tetap hidup untuk masuk Fever Overdrive dan raih skor tertinggi di kartu hasil akhir.</li>
+      </ol>
+
+      <form method="dialog" class="pro-dialog-foot">
+        <button type="submit" value="ok" class="btn-pro btn-pro-start" autofocus>READY FOR STAGE</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ===================== DIALOG 2: FESTIVE STAGED REVEAL & VIP COLLECTOR CARD ===================== -->
+  <dialog id="result-dialog" class="pro-dialog result-dialog" aria-labelledby="result-dialog-title">
+    <!-- Full-Viewport Top-Layer Confetti & Sparkle Cannon Overlay -->
+    <div id="res-confetti-layer" class="res-confetti-layer" aria-hidden="true"></div>
+
+    <div class="pro-dialog-head">
+      <div>
+        <p class="section-eyebrow">STAGE CLEAR · SEBERAPA ARMY KAH KAMU?</p>
+        <h1 id="result-dialog-title" class="pro-dialog-title">CONCERT PERFORMANCE REPORT</h1>
+      </div>
+      <div class="dialog-head-actions">
+        <button type="button" id="res-skip-btn" class="btn-hud" hidden>SKIP >></button>
+      </div>
+    </div>
+
+    <div class="result-body">
+      <!-- PHASE A: CINEMATIC REVEAL THEATER (Big Center Ring -> Celebration -> Jumbotron -> Text Stamp) -->
+      <div id="res-reveal-theater" class="reveal-theater" data-phase="tally">
+        <!-- Step 1 & 2: Big Center Progress Ring + PTS + Simple Compact 4-Metrics Below -->
+        <div id="res-tally-stage" class="tally-center-stage">
+          <p id="res-player-meta" class="res-meta">OT7 · ARMY +62 · RUN BTS</p>
+
+          <div id="res-ring-wrap" class="rank-ring-wrap rank-ring-xl">
+            <div class="rank-starburst" aria-hidden="true"></div>
+            <div class="rank-ring-burst" aria-hidden="true"></div>
+            <div class="rank-ring-burst rank-ring-burst-2" aria-hidden="true"></div>
+            <svg class="rank-svg-ring" viewBox="0 0 200 200" width="208" height="208" aria-hidden="true">
+              <circle cx="100" cy="100" r="86" class="ring-bg"/>
+              <circle cx="100" cy="100" r="86" class="ring-ticks"/>
+              <circle cx="100" cy="100" r="86" id="res-ring-arc" class="ring-fg" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+            </svg>
+            <div class="rank-ring-center">
+              <span id="res-rank-grade" class="res-grade-letter res-grade-xl">C</span>
+              <span id="res-total-score" class="res-grade-pct res-pct-xl mono-num">0%</span>
+            </div>
+          </div>
+
+          <div id="res-pts-reveal" class="res-pts-center">
+            <strong id="res-total-points" class="res-big-points res-points-xl mono-num">000,000</strong>
+            <span class="res-pts-unit">PTS</span>
+          </div>
+          <span id="res-max-combo-chip" class="res-chip-cyan mono-num">MAX COMBO 0x</span>
+
+          <!-- Simple Compact 4-Metric Strip Below -->
+          <div id="res-mini-metrics" class="mini-metrics-strip">
+            <div class="mini-metric" data-accent="cyan">
+              <div class="mm-top"><span>MOTION</span><strong id="res-motion-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="res-motion-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="magenta">
+              <div class="mm-top"><span>MISSIONS</span><strong id="res-mission-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="res-mission-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="lime">
+              <div class="mm-top"><span>VOCAL</span><strong id="res-vocal-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="res-vocal-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="gold">
+              <div class="mm-top"><span>STAMINA</span><strong id="res-combo-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="res-combo-bar" class="mm-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 & 4: Jumbotron Spotlight First -> Pure Text Stamp Slam Over It -->
+        <div id="res-stamp-stage" class="stamp-spotlight-stage" hidden>
+          <p class="stamp-stage-eyebrow">JUMBOTRON LIVE CAPTURE</p>
+          <div class="stamp-jumbotron-frame">
+            <img id="res-spotlight-img" class="stamp-jumbotron-img" src="" alt="Jumbotron stage capture">
+            <div class="stamp-shutter-flash" aria-hidden="true"></div>
+            <div class="stamp-text-layer" aria-live="polite">
+              <span id="res-stamp-text" class="stamp-ink-text">CERTIFIED ARMY</span>
+            </div>
+          </div>
+          <p id="res-spotlight-caption" class="stamp-caption mono-num">OT7 · STAGE SNAPSHOT</p>
+        </div>
+      </div>
+
+      <!-- PHASE B: FINAL VIP COLLECTOR CONCERT CARD -->
+      <div id="res-collector-wrap" class="collector-reveal-wrap" hidden>
+        <article id="collector-card" class="collector-card">
+          <div class="collector-foil-sheen" aria-hidden="true"></div>
+          <div class="collector-card-top">
+            <span class="collector-brand">ARMY STAGE LIVE · VIP COLLECTOR PASS</span>
+            <span id="card-serial-code" class="collector-serial mono-num">OT7 · #2026</span>
+          </div>
+
+          <div class="collector-main">
+            <!-- Left: Framed Jumbotron Photo + Pure-Text Stamp -->
+            <div class="collector-photo-col">
+              <div class="collector-photo-frame">
+                <img id="card-jumbotron-img" class="collector-photo-img" src="" alt="Jumbotron broadcast capture">
+                <span id="card-stamp-title" class="collector-stamped-text">CERTIFIED ARMY</span>
+              </div>
+              <p id="card-photo-caption" class="collector-photo-caption mono-num">OT7 · STAGE SNAPSHOT</p>
+            </div>
+
+            <!-- Right: Holographic Rank Emblem + PTS + Quote + Badges -->
+            <div class="collector-score-col">
+              <p id="card-player-meta" class="res-meta">OT7 · ARMY +62 · RUN BTS</p>
+
+              <div class="collector-rank-row">
+                <div id="card-ring-wrap" class="rank-ring-wrap rank-ring-card">
+                  <svg class="rank-svg-ring" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+                    <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                    <circle cx="60" cy="60" r="50" id="card-ring-arc" class="ring-fg" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                  </svg>
+                  <div class="rank-ring-center">
+                    <span id="card-rank-grade" class="res-grade-letter res-grade-card">S</span>
+                    <span id="card-total-score" class="res-grade-pct mono-num">0%</span>
+                  </div>
+                </div>
+
+                <div class="collector-pts-block">
+                  <div class="res-points-row">
+                    <strong id="card-total-points" class="res-big-points mono-num">000,000</strong>
+                    <span class="res-pts-unit">PTS</span>
+                  </div>
+                  <div class="res-chips">
+                    <span id="card-persona-tag" class="res-chip-gold">HUMAN LIGHTSTICK</span>
+                    <span id="card-max-combo-chip" class="res-chip-cyan mono-num">MAX COMBO 0x</span>
+                  </div>
+                </div>
+              </div>
+
+              <p id="card-tier-quote" class="collector-quote">Siap war tiket VIP Soundcheck!</p>
+            </div>
+          </div>
+
+          <!-- Perforated Concert Ticket Divider -->
+          <div class="collector-perf-divider" aria-hidden="true"></div>
+
+          <!-- Simple Compact 4-Metric Strip at Bottom of Collector Card -->
+          <div class="mini-metrics-strip collector-mini-metrics">
+            <div class="mini-metric" data-accent="cyan">
+              <div class="mm-top"><span>MOTION</span><strong id="card-motion-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="card-motion-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="magenta">
+              <div class="mm-top"><span>MISSIONS</span><strong id="card-mission-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="card-mission-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="lime">
+              <div class="mm-top"><span>VOCAL</span><strong id="card-vocal-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="card-vocal-bar" class="mm-fill"></div></div>
+            </div>
+            <div class="mini-metric" data-accent="gold">
+              <div class="mm-top"><span>STAMINA</span><strong id="card-combo-score" class="mono-num">0%</strong></div>
+              <div class="mm-track"><div id="card-combo-bar" class="mm-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="collector-card-foot">
+            <span class="collector-foot-note mono-num">OFFICIAL FAN PERFORMANCE PASS · APOBANGPO OT7</span>
+            <div class="collector-barcode" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <!-- Compact Watch Party Squad Ranking (Only visible if played in a Room) -->
+        <div id="res-squad-podium" class="res-squad-podium" hidden>
+          <p class="section-eyebrow">SQUAD ROOM RANKING · LIVE</p>
+          <ol id="res-squad-list" class="res-squad-list"></ol>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="download-ticket-btn" class="btn-pro btn-pro-start">
+            DOWNLOAD COLLECTOR CARD (PNG)
+          </button>
+          <button type="button" id="replay-reveal-btn" class="btn-pro btn-pro-ghost">
+            REPLAY ANIMATION
+          </button>
+          <button type="button" id="replay-song-btn" class="btn-pro btn-pro-cyan">
+            ENCORE
+          </button>
+          <button type="button" id="back-lobby-btn" class="btn-pro btn-pro-ghost">
+            STAGE SELECT
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== WATCH PARTY / MULTI-SCREEN ROOM DIALOG (100% P2P · NO SERVER) ===================== -->
+  <dialog id="room-dialog" class="pro-dialog room-dialog" closedby="any" aria-labelledby="room-dialog-title">
+    <div class="pro-dialog-head">
+      <div>
+        <p class="section-eyebrow">WATCH PARTY · MULTI-SCREEN SYNC</p>
+        <h2 id="room-dialog-title" class="pro-dialog-title">NONTON KONSER BARENG TEMAN</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="icon-close-btn" aria-label="Tutup panel Watch Party">✕</button>
+      </form>
+    </div>
+
+    <div class="pro-dialog-body">
+      <!-- State A: Create or Join a Room -->
+      <div id="room-setup-panel" class="room-setup-grid">
+        <div class="room-option-card room-option-host">
+          <span class="room-opt-kicker">HOST ROOM</span>
+          <h3 class="room-opt-title">BUAT ROOM BARU</h3>
+          <p class="room-opt-desc">
+            Kamu pilih stage &amp; tekan <strong>START CONCERT</strong> — layar semua teman ikut mulai &amp; sinkron bareng!
+          </p>
+          <button type="button" id="create-room-btn" class="btn-pro btn-pro-start btn-full">
+            BUAT ROOM SEKARANG
+          </button>
+        </div>
+
+        <div class="room-option-card room-option-join">
+          <span class="room-opt-kicker">JOIN SQUAD</span>
+          <h3 class="room-opt-title">GABUNG KODE ROOM</h3>
+          <p class="room-opt-desc">
+            Punya kode room atau link dari temanmu? Masukkan 4 huruf kode di bawah untuk langsung masuk!
+          </p>
+          <div class="room-join-row">
+            <label for="room-code-input" class="visually-hidden">Kode Room</label>
+            <input
+              id="room-code-input"
+              type="text"
+              class="room-code-input mono-num"
+              maxlength="6"
+              placeholder="CONTOH: 7K9P"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" id="join-room-btn" class="btn-pro btn-pro-cyan">GABUNG ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- State B: Inside an Active Room -->
+      <div id="room-active-panel" class="room-active-panel" hidden>
+        <div class="room-banner-card">
+          <div>
+            <span id="room-role-badge" class="room-role-badge mono-num">HOST</span>
+            <p class="room-code-caption">KODE ROOM KAMU</p>
+            <strong id="room-code-display" class="room-code-big mono-num">----</strong>
+          </div>
+          <div class="room-share-actions">
+            <button type="button" id="copy-room-link-btn" class="btn-pro btn-pro-cyan">
+              COPY LINK UNDANGAN
+            </button>
+            <button type="button" id="copy-room-code-btn" class="btn-pro btn-pro-ghost">
+              COPY KODE
+            </button>
+          </div>
+        </div>
+
+        <div class="room-sync-stage-bar">
+          <span class="room-sync-label mono-num">STAGE AKTIF</span>
+          <strong id="room-stage-label" class="room-sync-title">RUN BTS · Yet To Come in BUSAN</strong>
+        </div>
+
+        <div class="room-roster-wrap">
+          <div class="room-roster-head">
+            <span class="section-eyebrow">SQUAD DI DALAM ROOM</span>
+            <span id="room-member-count" class="room-member-count mono-num">1 / 8 ARMY</span>
+          </div>
+          <ul id="room-member-list" class="room-member-list"></ul>
+        </div>
+
+        <div class="room-active-foot">
+          <form method="dialog">
+            <button type="submit" class="btn-pro btn-pro-cyan">SIAP DI LOBBY</button>
+          </form>
+          <button type="button" id="leave-room-btn" class="btn-pro btn-pro-ghost">KELUAR ROOM</button>
+        </div>
+      </div>
+
+      <p id="room-status-note" class="room-status-note" aria-live="polite">
+        100% Peer-to-Peer langsung antar browser (gratis selamanya di GitHub Pages, tanpa server).
+      </p>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
